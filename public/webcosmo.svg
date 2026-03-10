@@ -1,0 +1,8 @@
+<svg width="460" height="80" viewBox="0 0 460 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(5, 0)">
+    <path d="M0 35 L22 5 L22 18 L8 35 L22 52 L22 65 Z" fill="white"/>
+    <path d="M18 35 L40 5 L40 18 L26 35 L40 52 L40 65 Z" fill="#dc2626"/>
+    <path d="M36 35 L58 5 L58 18 L44 35 L58 52 L58 65 Z" fill="white"/>
+  </g>
+  <text x="78" y="52" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="46" font-weight="400" fill="white" letter-spacing="3">WEBCOSMO</text>
+</svg>

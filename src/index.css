@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 30% 96%; /* #f8f9f6 */
+    --foreground: 120 100% 10%; /* dark green/black text */
+    --card: 0 0% 100%;
+    --card-foreground: 120 100% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 100% 10%;
+    --primary: 147 100% 24%; /* #007a33 deep green */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 147 30% 90%;
+    --secondary-foreground: 147 100% 24%;
+    --muted: 60 20% 90%;
+    --muted-foreground: 120 10% 40%;
+    --accent: 28 93% 54%; /* #fb923c orange */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 120 10% 80%;
+    --input: 120 10% 80%;
+    --ring: 147 100% 24%;
+    
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight text-[#0f2e1a];
+  }
+}
+
+/* Professional subtle grid pattern for light/cream sections */
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
