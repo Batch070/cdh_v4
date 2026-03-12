@@ -2,36 +2,47 @@ import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 
-// High-quality coffee shop background from Unsplash
-const BG_IMAGE = "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&q=80&w=1920";
-
 const Hero = () => {
     return (
         <section className="relative h-screen min-h-[640px] flex items-center justify-center text-center px-4 overflow-hidden">
             {/* Full background image with slight zoom animation */}
             <motion.img
-                src={BG_IMAGE}
-                alt="Belgium Café interior"
+                src="/hero-bg.png"
+                alt="Chhotu di Hatti Sweets Display"
                 className="absolute inset-0 w-full h-full object-cover"
                 initial={{ scale: 1.08 }}
                 animate={{ scale: 1.0 }}
                 transition={{ duration: 8, ease: "easeOut" }}
             />
 
-            {/* Dark gradient overlay for text readability */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/80" />
+            {/* Light overlay for text readability */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/50" />
 
-            {/* Subtle green tint overlay */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(21,128,61,0.07)_0%,transparent_70%)]" />
+            {/* Subtle warm glow */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,200,0,0.05)_0%,transparent_70%)]" />
 
             {/* Content */}
-            <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center pt-24">
+            <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center pt-36 lg:pt-44">
+
+                {/* Promotional Offer Badge */}
+                <motion.div
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    className="mb-8"
+                >
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-yellow-500/20 via-orange-500/20 to-yellow-500/20 border border-yellow-400/30 backdrop-blur-md text-yellow-100 shadow-[0_0_15px_rgba(234,88,12,0.3)]">
+                        <span className="text-lg">🛵</span>
+                        <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase">Free Delivery within 3 KM</span>
+                        <span className="text-xs sm:text-sm text-yellow-300 font-bold hidden sm:inline">(on orders above ₹499)</span>
+                    </div>
+                </motion.div>
 
                 {/* Logo */}
                 <motion.img
                     src="/logo.png"
-                    alt="Belgium Café"
-                    className="w-44 h-44 object-contain mb-6 drop-shadow-2xl"
+                    alt="Chhotu di Hatti"
+                    className="w-40 h-40 md:w-52 md:h-52 object-contain mb-6 drop-shadow-2xl"
                     initial={{ opacity: 0, scale: 0.85 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -42,9 +53,9 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.45, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className="px-5 py-2 rounded-full border border-yellow-500/40 bg-yellow-500/10 text-yellow-300 text-[11px] font-bold tracking-[0.25em] uppercase mb-6"
+                    className="text-white/90 text-sm font-light tracking-[0.1em] uppercase mb-8 drop-shadow-md"
                 >
-                    — Hamirpur, Himachal Pradesh —
+                    — Lambloo Road, Baru, Hamirpur (H.P) —
                 </motion.div>
 
                 {/* Main title */}
@@ -54,8 +65,8 @@ const Hero = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                 >
-                    <span className="block text-7xl md:text-8xl lg:text-[9rem] font-bold tracking-tight">Belgium</span>
-                    <span className="block text-5xl md:text-6xl lg:text-8xl font-light tracking-[0.3em] text-cafegreen-400 uppercase mt-1">CAFÉ</span>
+                    <span className="block text-5xl md:text-6xl lg:text-8xl font-medium tracking-tight">Chhotu di</span>
+                    <span className="block text-4xl md:text-5xl lg:text-7xl font-light tracking-[0.2em] text-yellow-300 uppercase mt-2">HATTI</span>
                 </motion.h1>
 
                 {/* Tagline */}
@@ -65,7 +76,7 @@ const Hero = () => {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.85, duration: 0.9 }}
                 >
-                    Where Belgian flavours meet warm conversations
+                    Sweets & Bakers — Since 1971
                 </motion.p>
 
                 {/* CTA buttons */}
@@ -75,13 +86,13 @@ const Hero = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1.05, duration: 0.7 }}
                 >
-                    <a href="tel:+919736411919"
-                        className="bg-cafegreen-700 hover:bg-cafegreen-600 text-white font-bold uppercase tracking-widest text-xs px-10 py-4 rounded-xl shadow-lg shadow-cafegreen-900/30 hover:scale-105 transition-all duration-200"
+                    <a href="tel:+919459611012"
+                        className="bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-[#4a0e0e] font-bold uppercase tracking-widest text-xs px-10 py-4 rounded-xl shadow-lg shadow-yellow-900/30 hover:scale-105 transition-all duration-200"
                     >
-                        Reserve A Table
+                        Call Now
                     </a>
                     <Link to="/menu"
-                        className="border border-white/30 text-white hover:bg-white hover:text-black font-bold uppercase tracking-widest text-xs px-10 py-4 rounded-xl transition-all duration-200 hover:scale-105"
+                        className="border border-white/30 text-white hover:bg-yellow-300 hover:text-[#4a0e0e] hover:border-yellow-300 font-bold uppercase tracking-widest text-xs px-10 py-4 rounded-xl transition-all duration-200 hover:scale-105"
                     >
                         View Menu
                     </Link>
@@ -95,13 +106,13 @@ const Hero = () => {
                     transition={{ delay: 1.3, duration: 0.8 }}
                 >
                     {[
-                        { icon: "✦", text: "Premium Quality" },
-                        { icon: "⌚", text: "Open Daily 10AM – 10PM" },
+                        { icon: "✦", text: "Fresh Sweets Daily" },
+                        { icon: "🍰", text: "Bakery & Pastry" },
                         { icon: "📍", text: "Hamirpur, H.P." },
                     ].map((item, i) => (
                         <div key={i} className="flex items-center gap-2">
                             {i > 0 && <span className="w-px h-4 bg-white/20 mr-2" />}
-                            <span className="text-yellow-500/60">{item.icon}</span>
+                            <span className="text-yellow-400/60">{item.icon}</span>
                             <span className="tracking-wider uppercase font-semibold text-[10px] text-white/60">{item.text}</span>
                         </div>
                     ))}

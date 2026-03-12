@@ -1,5 +1,5 @@
-import { motion, useAnimation } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { useRef } from "react";
 import { useInView } from "framer-motion";
 
 // Fade up animation variant
@@ -67,7 +67,7 @@ export function AnimateSection({
     delay = 0,
 }: AnimateSectionProps) {
     const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: "-80px" });
+    const isInView = useInView(ref, { once: true, margin: "-20px" });
 
     const variants = {
         fadeUp,
@@ -99,7 +99,7 @@ export function AnimateStagger({
     className?: string;
 }) {
     const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: "-80px" });
+    const isInView = useInView(ref, { once: true, margin: "-20px" });
 
     return (
         <motion.div

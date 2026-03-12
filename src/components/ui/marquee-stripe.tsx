@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 
 const stripes = [
-    "Freshly Brewed Coffees",
-    "Belgian Waffles",
-    "Home Delivery",
-    "Open 7 Days",
-    "Premium Quality",
+    "Fresh Indian Sweets",
+    "Bakery & Pastry",
+    "Burgers & Sandwiches",
+    "Momos & Noodles",
+    "Shakes & Beverages",
     "Hamirpur, H.P.",
 ];
 
@@ -20,9 +20,9 @@ interface MarqueeStripeProps {
 const MarqueeStripe = ({
     direction = "left",
     speed = 35,
-    bgColor = "bg-[#1a3d24]",
+    bgColor = "bg-[#4a0e0e]",
     textColor = "text-white/80",
-    dotColor = "text-cafegreen-400",
+    dotColor = "text-yellow-300",
 }: MarqueeStripeProps) => {
     const doubledStripes = [...stripes, ...stripes, ...stripes]; // Triple to avoid gaps
 

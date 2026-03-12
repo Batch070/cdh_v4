@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chhotudihatti.com/sitemap.xml

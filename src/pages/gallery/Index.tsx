@@ -7,49 +7,51 @@ import { motion } from "framer-motion";
 import { Camera } from "lucide-react";
 
 const allImages = [
-    { src: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80", label: "Artisan Coffee" },
-    { src: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80", label: "Belgian Waffle" },
-    { src: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&q=80", label: "Pastries" },
-    { src: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80", label: "Cold Brew" },
-    { src: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80", label: "Latte Art" },
-    { src: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80", label: "Pour Over" },
-    { src: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&q=80", label: "Cafe Snack" },
-    { src: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80", label: "Food Platter" },
-    { src: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80", label: "Ambiance" },
+    { src: "/cat-indian.png", label: "Indian Street Food" },
+    { src: "/cat-beverages.png", label: "Hot & Cold Beverages" },
+    { src: "/cat-burger.png", label: "Burgers & Sandwiches" },
+    { src: "/cat-sweets.png", label: "Traditional Sweets" },
+    { src: "/cat-appetizer.png", label: "Appetizers" },
+    { src: "/cat-bakery.png", label: "Bakery & Cakes" },
+    { src: "/cat-shakes.png", label: "Rich Shakes" },
+    { src: "/cat-noodle.png", label: "Noodles & Comfort" },
+    { src: "/cat-soup.png", label: "Warm Soups" },
 ];
 
 const GalleryPage = () => {
     return (
-        <div className="min-h-screen font-sans bg-[#f8f9f6] bg-grid">
+        <div className="min-h-screen font-sans bg-cream-50 bg-grid">
             <Navbar transparent={false} />
 
             {/* Hero */}
-            <section className="relative text-white py-40 px-6 text-center overflow-hidden">
+            <section className="relative text-white h-[60vh] min-h-[500px] flex items-center justify-center px-6 overflow-hidden">
                 <img
-                    src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=1600"
+                    src="/story-bg.png"
                     alt="Gallery hero"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                {/* Overlay fading to cream */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-[#f8f9f6]" />
-                <AnimateSection className="relative z-10">
-                    <p className="text-cafegreen-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">Visual Stories</p>
-                    <h1 className="text-6xl md:text-7xl font-serif font-bold mb-6">Food Gallery</h1>
-                    <p className="text-white/70 text-lg max-w-md mx-auto">Every dish crafted with love. Every cup brewed to perfection.</p>
-                </AnimateSection>
+                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/50" />
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,200,0,0.05)_0%,transparent_70%)]" />
+                <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center pt-24 text-center">
+                    <AnimateSection>
+                        <p className="text-yellow-300 text-xs font-bold tracking-[0.3em] uppercase mb-4 drop-shadow-md">Visual Stories</p>
+                        <h1 className="text-6xl md:text-8xl font-serif font-bold mb-6 tracking-tight text-white drop-shadow-lg">Our Gallery</h1>
+                        <p className="text-white/90 font-serif italic text-xl max-w-lg mx-auto drop-shadow-md">Every sweet crafted with love. Every dish made to perfection.</p>
+                    </AnimateSection>
+                </div>
             </section>
 
             <MarqueeStripe />
 
             {/* Grid Gallery */}
-            <section className="py-16 px-6 max-w-7xl mx-auto">
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <section className="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {allImages.map((img, i) => (
                         <motion.div
                             key={i}
-                            className={`relative rounded-3xl overflow-hidden group cursor-pointer ${i === 0 ? "md:col-span-2 md:row-span-2" : ""
-                                }`}
-                            style={{ height: i === 0 ? "500px" : "240px" }}
+                            className={`relative rounded-3xl overflow-hidden group cursor-pointer ${
+                                i === 0 ? "md:col-span-2 md:row-span-2 h-[350px] md:h-[500px]" : "h-[240px]"
+                            }`}
                             initial={{ opacity: 0, scale: 0.95 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true, margin: "-60px" }}
@@ -65,7 +67,7 @@ const GalleryPage = () => {
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                             <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                                 <div className="flex items-center gap-2 text-white">
-                                    <Camera size={14} className="text-cafegreen-300" />
+                                    <Camera size={14} className="text-yellow-300" />
                                     <span className="font-bold text-sm tracking-wider">{img.label}</span>
                                 </div>
                             </div>
