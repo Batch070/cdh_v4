@@ -1,5 +1,6 @@
 import Navbar from "./_components/Navbar";
 import Hero from "./_components/Hero";
+import SpecialOffer from "./_components/SpecialOffer";
 import MarqueeStripe from "@/components/ui/marquee-stripe";
 import PureVegMarquee from "@/components/ui/pure-veg-marquee";
 import DeliveryMarquee from "@/components/ui/delivery-marquee";
@@ -18,6 +19,13 @@ const Index = () => {
                 <Hero />
                 <MarqueeStripe />
                 <PureVegMarquee />
+                <SpecialOffer />
+                <MarqueeStripe 
+                    items={["Limited Time Deal", "Special Combo Offers", "Order on WhatsApp", "Save ₹50 on 1kg Bhajji", "Hot & Crispy"]} 
+                    bgColor="bg-orange-600"
+                    textColor="text-white"
+                    dotColor="text-yellow-200"
+                />
                 <Services />
                 <DeliveryMarquee />
                 <Story />

@@ -1,19 +1,35 @@
 import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+
+const heroImages = ["/hero-bg.png", "/image1.jpg", "/image2.jpg"];
 
 const Hero = () => {
+    const [currentImage, setCurrentImage] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentImage((prev) => (prev + 1) % heroImages.length);
+        }, 5000);
+        return () => clearInterval(interval);
+    }, []);
+
     return (
         <section className="relative h-screen min-h-[640px] flex items-center justify-center text-center px-4 overflow-hidden">
-            {/* Full background image with slight zoom animation */}
-            <motion.img
-                src="/hero-bg.png"
-                alt="Chhotu di Hatti Sweets Display"
-                className="absolute inset-0 w-full h-full object-cover"
-                initial={{ scale: 1.08 }}
-                animate={{ scale: 1.0 }}
-                transition={{ duration: 8, ease: "easeOut" }}
-            />
+            {/* Sliding background images */}
+            <AnimatePresence mode="popLayout">
+                <motion.img
+                    key={currentImage}
+                    src={heroImages[currentImage]}
+                    alt="Chhotu di Hatti Sweets Display"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    initial={{ opacity: 0, scale: 1.1 }}
+                    animate={{ opacity: 1, scale: 1.0 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 1.2, ease: "easeInOut" }}
+                />
+            </AnimatePresence>
 
             {/* Light overlay for text readability */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/50" />

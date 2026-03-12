@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const stripes = [
+const defaultStripes = [
     "Fresh Indian Sweets",
     "Bakery & Pastry",
     "Burgers & Sandwiches",
@@ -10,6 +10,7 @@ const stripes = [
 ];
 
 interface MarqueeStripeProps {
+    items?: string[];
     direction?: "left" | "right";
     speed?: number;
     bgColor?: string;
@@ -18,13 +19,14 @@ interface MarqueeStripeProps {
 }
 
 const MarqueeStripe = ({
+    items = defaultStripes,
     direction = "left",
     speed = 35,
     bgColor = "bg-[#4a0e0e]",
     textColor = "text-white/80",
     dotColor = "text-yellow-300",
 }: MarqueeStripeProps) => {
-    const doubledStripes = [...stripes, ...stripes, ...stripes]; // Triple to avoid gaps
+    const doubledStripes = [...items, ...items, ...items]; // Triple to avoid gaps
 
     return (
         <div className={`${bgColor} overflow-hidden py-3 flex items-center w-full border-y border-white/5`}>

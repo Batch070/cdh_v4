@@ -26,7 +26,7 @@ const Deals = () => {
                     </p>
                 </AnimateSection>
 
-                <AnimateStagger className="flex flex-nowrap md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 overflow-x-auto pb-8 snap-x snap-mandatory hide-scrollbar -mx-6 px-6 md:mx-0 md:px-0">
+                <AnimateStagger className="flex flex-nowrap md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 overflow-x-auto pt-4 pb-8 snap-x snap-mandatory hide-scrollbar -mx-6 px-6 md:mx-0 md:px-0">
                     <AnimateItem className="shrink-0 w-[85vw] md:w-auto snap-center"><DealCard tag="Best Seller" price="40" title="Gulab Jamun" items={["2 pcs", "Fresh"]} description="Soft, melt-in-mouth gulab jamuns soaked in rose-scented sugar syrup" icon={<Star size={14} />} /></AnimateItem>
                     <AnimateItem className="shrink-0 w-[85vw] md:w-auto snap-center"><DealCard tag="Signature" price="90" title="Rasmalai" items={["2 pcs", "Premium"]} description="Creamy, rich rasmalai made with pure milk — our crown jewel" isActive icon={<Cake size={14} />} /></AnimateItem>
                     <AnimateItem className="shrink-0 w-[85vw] md:w-auto snap-center"><DealCard tag="Hot Favourite" price="70" title="Chhole Bhature" items={["2 Bhature", "Chhole"]} description="Crispy fluffy bhature served with spicy chhole — a classic combination" icon={<Cookie size={14} />} /></AnimateItem>

@@ -90,10 +90,16 @@ const Navbar = ({ transparent = true }: NavbarProps) => {
 
                 {/* Desktop Actions */}
                 <div className="hidden md:flex items-center gap-5">
-                    <a href="tel:+919459611012" className="flex items-center gap-2 text-xs font-bold tracking-widest text-white/80 hover:text-yellow-300 transition-colors">
-                        <Phone size={14} className="animate-pulse text-yellow-500" />
-                        <span>+91 94596-11012</span>
-                    </a>
+                    <div className="flex flex-col items-end gap-0.5">
+                        <a href="tel:+919459611012" className="flex items-center gap-2 text-xs font-bold tracking-widest text-white/80 hover:text-yellow-300 transition-colors">
+                            <Phone size={14} className="animate-pulse text-yellow-500" />
+                            <span>+91 94596-11012</span>
+                        </a>
+                        <a href="tel:+917651000015" className="flex items-center gap-2 text-xs font-bold tracking-widest text-white/80 hover:text-yellow-300 transition-colors">
+                            <Phone size={14} className="animate-pulse text-yellow-500" />
+                            <span>+91 76510-00015</span>
+                        </a>
+                    </div>
                     <a href="tel:+919459611012">
                         <Button variant="outline" size="sm" className="rounded-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-[#4a0e0e] font-black px-6 py-4 text-[11px] uppercase tracking-widest border-0 shadow-[0_0_15px_rgba(251,191,36,0.5)] hover:shadow-[0_0_25px_rgba(251,191,36,0.7)] transition-all hover:scale-105">
                             Order Now
@@ -153,6 +159,16 @@ const Navbar = ({ transparent = true }: NavbarProps) => {
                         >
                             <span>Call to Order</span>
                             <span className="text-base sm:text-lg">+91 94596-11012</span>
+                        </motion.a>
+                        <motion.a 
+                            href="tel:+917651000015" 
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.7 }}
+                            className="w-full max-w-sm bg-gradient-to-r from-yellow-400 to-amber-500 text-[#4a0e0e] font-black px-6 py-3 rounded-2xl text-[11px] sm:text-xs tracking-widest uppercase flex flex-col items-center gap-1.5 shadow-[0_10px_30px_rgba(251,191,36,0.3)]"
+                        >
+                            <span>Call to Order</span>
+                            <span className="text-base sm:text-lg">+91 76510-00015</span>
                         </motion.a>
                     </motion.div>
                 )}
