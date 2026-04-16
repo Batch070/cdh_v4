@@ -40,7 +40,7 @@ export default {
                     DEFAULT: "hsl(var(--card))",
                     foreground: "hsl(var(--card-foreground))",
                 },
-                chd: {
+                cdh: {
                     50: '#fef7f0',
                     100: '#fdebd6',
                     200: '#fad5a8',
